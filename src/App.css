@@ -1,0 +1,61 @@
+body, html, #root {
+  margin: 0;
+  height: 100vh;
+  width: 100vw;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.app-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+  gap: 5px;
+  padding: 5px;
+  height: 100vh;
+}
+
+/* Simulation view (Main) */
+.simulation-area {
+  grid-row: 1 / span 3;
+  grid-column: 1 / span 2;
+  background: #f0f8ff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Control Panel (Top Right) */
+.control-panel {
+  grid-row: 1 / span 3;
+  grid-column: 3;
+  background: #f0f8ff;
+  padding: 0.5rem;
+  overflow-y: auto;
+  border-radius: 10px;
+}
+
+/* Pose Manager (Bottom Right) */
+.pose-manager {
+  grid-row: 4 / span 2;
+  grid-column: 3;
+  background: #f0f8ff;
+  padding: 0.5rem;
+  overflow-y: auto;
+  border-radius: 10px;
+}
+
+
+ .sequence-player {
+  grid-row: 4 / span 2;
+  grid-column: 1 / span 2;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  padding: 0.5rem;
+  background-color: #f0f8ff;
+  border-radius: 6px;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+
+

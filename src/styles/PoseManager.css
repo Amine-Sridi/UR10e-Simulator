@@ -1,0 +1,67 @@
+.pose-manager-title {
+  margin-bottom: 1rem;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.pose-manager-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pose-manager-input {
+  padding: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.pose-manager-button {
+  padding: 0.5rem;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.pose-manager-button:hover {
+  background-color: #ddd;
+}
+
+.pose-manager-list {
+  margin-top: 1rem;
+}
+
+.pose-manager-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.pose-manager-name {
+  font-weight: 500;
+}
+
+.pose-manager-actions button {
+  margin-left: 0.4rem;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pose-manager-actions button:hover {
+  background-color: #a71d2a;
+}
