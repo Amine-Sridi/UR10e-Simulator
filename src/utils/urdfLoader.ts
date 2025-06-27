@@ -21,7 +21,7 @@ export function loadURDFRobot(
     // robot.position.set(0, 1.2, 0); 
     robot.name = 'UR10e';
 
-    // Optional: scale or adjust materials if needed
+    // scale or adjust materials if needed
     robot.traverse((obj) => {
       if ((obj as THREE.Mesh).isMesh) {
         const mesh = obj as THREE.Mesh;

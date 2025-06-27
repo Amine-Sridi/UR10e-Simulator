@@ -6,6 +6,7 @@ import ControlPanel from './components/ControlPanel';
 import PoseManager from './components/PoseManager';
 import SequencePlayer from './components/SequencePlayer'; 
 import { PoseProvider } from './context/PoseContext';
+import { WebSocketProvider } from './context/websocket';
 import * as THREE from 'three';
 import type { URDFRobot } from 'urdf-loader';
 import './App.css';
@@ -36,7 +37,11 @@ const App: React.FC = () => {
     setJointAngles((prev) => ({ ...prev, [jointName]: angleDeg }));
   };
 
+
+
+
   return (
+    <WebSocketProvider>
     <PoseProvider>
       <div className="app-container" >
         <div className="simulation-area" >
@@ -55,6 +60,7 @@ const App: React.FC = () => {
         </div>
       </div>
     </PoseProvider>
+    </WebSocketProvider>
   );
 };
 

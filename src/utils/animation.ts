@@ -6,7 +6,7 @@ export const animateToPose = (
   currentPose: Pose,
   targetPose: Pose,
   setJointValue: (jointName: string, angleDeg: number) => void,
-  duration = 1000,
+  duration = 2000,
   onComplete?: () => void,
 ) => {
   

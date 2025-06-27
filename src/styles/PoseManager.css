@@ -54,7 +54,7 @@
 
 .pose-manager-actions button {
   margin-left: 0.4rem;
-  background-color: #dc3545;
+  background-color: #007bff;
   color: white;
   border: none;
   padding: 0.3rem 0.6rem;
@@ -63,5 +63,5 @@
 }
 
 .pose-manager-actions button:hover {
-  background-color: #a71d2a;
+  background-color: #007bff;
 }

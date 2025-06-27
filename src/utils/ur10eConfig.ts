@@ -2,7 +2,7 @@
 export const JointConfig = [
   { name: 'shoulder_pan_joint', min: -360, max: 360 },
   { name: 'shoulder_lift_joint', min: -360, max: 360},
-  { name: 'elbow_joint', min: -180, max: 180 },
+  { name: 'elbow_joint', min: -90, max: 90 },
   { name: 'wrist_1_joint', min: -360, max: 360 },
   { name: 'wrist_2_joint', min: -360, max: 360 },
   { name: 'wrist_3_joint', min: -360, max: 360 },

@@ -1,7 +1,8 @@
 import React from "react";
 import type { URDFRobot } from "urdf-loader";
 import { JointConfig } from "../utils/ur10eConfig";
-import '../styles/ControlPanel.css'; // Import the CSS file
+import '../styles/ControlPanel.css'; 
+import socket from "../utils/socket";
 
 interface ControlPanelProps {
   robot: URDFRobot | null;
@@ -11,6 +12,7 @@ interface ControlPanelProps {
 
 const ControlPanel: React.FC<ControlPanelProps> = ({ robot, jointAngles, setJointValue }) => {
   if (!robot) return null;
+  socket.emit("sendPose", jointAngles);
 
   return (
     <div className="control-panel-container">
