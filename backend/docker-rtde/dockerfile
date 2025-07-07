@@ -1,0 +1,21 @@
+FROM python:3.10-slim
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    cmake \
+    build-essential \
+    python3-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install ur-rtde
+RUN pip install --upgrade pip
+RUN pip install ur-rtde
+
+# Working directory
+WORKDIR /app
+
+# Copy the RTDE bridge script
+COPY rtde_bridge.py .
+
+# Run the script
+CMD ["python", "rtde_bridge.py"]

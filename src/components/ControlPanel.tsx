@@ -2,7 +2,7 @@ import React from "react";
 import type { URDFRobot } from "urdf-loader";
 import { JointConfig } from "../utils/ur10eConfig";
 import '../styles/ControlPanel.css'; 
-import socket from "../utils/socket";
+import { sendJointPose } from "../api/jointApi"; 
 
 interface ControlPanelProps {
   robot: URDFRobot | null;
@@ -12,7 +12,22 @@ interface ControlPanelProps {
 
 const ControlPanel: React.FC<ControlPanelProps> = ({ robot, jointAngles, setJointValue }) => {
   if (!robot) return null;
-  socket.emit("sendPose", jointAngles);
+
+  // Helper function to send the updated joint pose
+  const handleJointChange = (jointName: string, value: number) => {
+    setJointValue(jointName, value);
+
+    // Create a new pose with updated joint value
+    const updatedPose = {
+      ...jointAngles,
+      [jointName]: value,
+    };
+    
+    // Send to backend
+    sendJointPose(updatedPose)
+      .then(() => console.log("Sent joint update for", jointName))
+      .catch(err => console.error("Failed to send joint pose", err));
+  };
 
   return (
     <div className="control-panel-container">
@@ -30,7 +45,10 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ robot, jointAngles, setJoin
               max={max}
               step={1}
               value={jointAngles[name] ?? 0}
-              onChange={(e) => setJointValue(name, parseFloat(e.target.value))}
+              onChange={(e) => {
+                const value = parseFloat(e.target.value);
+                handleJointChange(name, value);
+              }}
             />
             <input
               type="number"
@@ -40,7 +58,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ robot, jointAngles, setJoin
               value={jointAngles[name] ?? 0}
               onChange={(e) => {
                 const value = parseFloat(e.target.value);
-                if (!isNaN(value)) setJointValue(name, value);
+                if (!isNaN(value)) handleJointChange(name, value);
               }}
             />
           </div>

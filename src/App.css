@@ -9,15 +9,27 @@ body, html, #root {
 .app-container {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr;
   gap: 5px;
   padding: 5px;
   height: 100vh;
 }
 
+/* Navbar styles */
+.navbar { 
+  grid-row: 1;
+  grid-column: 1 / span 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f0f8ff;
+  padding: 0.8rem 1.5rem;
+  color: white;
+  border-radius: 6px;
+}
 /* Simulation view (Main) */
 .simulation-area {
-  grid-row: 1 / span 3;
+  grid-row: 2 / span 3;
   grid-column: 1 / span 2;
   background: #f0f8ff;
   border-radius: 10px;
@@ -26,7 +38,7 @@ body, html, #root {
 
 /* Control Panel (Top Right) */
 .control-panel {
-  grid-row: 1 / span 3;
+  grid-row: 1 / span 4;
   grid-column: 3;
   background: #f0f8ff;
   padding: 0.5rem;
@@ -36,7 +48,7 @@ body, html, #root {
 
 /* Pose Manager (Bottom Right) */
 .pose-manager {
-  grid-row: 4 / span 2;
+  grid-row: 5 / span 2;
   grid-column: 3;
   background: #f0f8ff;
   padding: 0.5rem;
@@ -46,7 +58,7 @@ body, html, #root {
 
 
  .sequence-player {
-  grid-row: 4 / span 2;
+  grid-row: 5 / span 2;
   grid-column: 1 / span 2;
   font-family: Arial, sans-serif;
   font-size: 13px;

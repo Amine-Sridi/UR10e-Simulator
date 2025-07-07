@@ -3,9 +3,10 @@ const net = require("net");
 function sendRobotCommand(command) {
   return new Promise((resolve, reject) => {
     const client = new net.Socket();
-    const host = "192.168.8.145";
+    const host = "localhost"; // change if needed
     const port = 29999;
-    
+
+    client.setTimeout(3000);
 
     client.connect(port, host, () => {
       client.write(command + "\n");
@@ -13,11 +14,16 @@ function sendRobotCommand(command) {
 
     client.on("data", (data) => {
       client.destroy();
-      resolve(data.toString());
+      resolve(data.toString().trim());
     });
 
     client.on("error", (err) => {
-      reject(err);
+      reject(new Error("TCP error: " + err.message));
+    });
+
+    client.on("timeout", () => {
+      client.destroy();
+      reject(new Error("Timeout while connecting to Dashboard Server"));
     });
   });
 }

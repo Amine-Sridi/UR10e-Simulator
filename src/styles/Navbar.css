@@ -1,0 +1,53 @@
+  .navbar {
+    grid-row: 1;
+    grid-column: 1 / span 2;
+    display: flex;
+    
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1e1e1e;
+    padding: 0.8rem 1.5rem;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+
+.navbar-logo {
+  font-size: 1.2rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+
+.power-button {
+  background-color: transparent;
+  color: #bbb;
+  border: 2px solid #444;
+  border-radius: 5px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.navbar-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: black;
+}
+
+.power-button.on {
+  color: #007bff;
+  border-color: #007bff;
+}
+
+
+.power-button.on:hover {
+  color: #ff0000;
+  border-color: #ff0000;
+}

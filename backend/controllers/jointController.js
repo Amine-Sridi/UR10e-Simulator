@@ -8,6 +8,7 @@ exports.moveJ = async (req, res) => {
       .json({ error: "Les 6 valeurs des joints sont requises." });
   }
   try {
+    
     const response = await sendMoveJCommand(joints, a, v);
     res.json({ success: true, response });
   } catch (err) {

@@ -4,22 +4,21 @@ import type { URDFRobot } from 'urdf-loader';
 import { savePose, loadPose, getPoseNames, deletePose } from '../utils/PoseStorage';
 import '../styles/PoseManager.css'; 
 import { usePoseContext } from '../context/PoseContext'; 
-import socket from '../utils/socket';
+import { sendJointPose } from '../api/jointApi';
 
 interface PoseManagerProps {
   robot: URDFRobot | null;
   jointAngles: { [jointName: string]: number };
   setJointValue: (jointName: string, angleDeg: number) => void;
+  isPoweredOn: boolean; 
 }
 
 type Pose = Record<string, number>; // { jointName: angleInDeg }
 
-const PoseManager: React.FC<PoseManagerProps> = ({ robot, jointAngles, setJointValue }) => {
+const PoseManager: React.FC<PoseManagerProps> = ({ robot, jointAngles, setJointValue}) => {
   const [poseName, setPoseName] = useState('');
   const [poseList, setPoseList] = useState<string[]>(getPoseNames());
-  
   const { refreshPoses } = usePoseContext();
-
   const manipulableJoints = [
     "shoulder_pan_joint",
     "shoulder_lift_joint",
@@ -28,6 +27,7 @@ const PoseManager: React.FC<PoseManagerProps> = ({ robot, jointAngles, setJointV
     "wrist_2_joint",
     "wrist_3_joint",
   ];
+  
 
   const Save = () => {
     if (!robot) return;
@@ -53,22 +53,24 @@ const PoseManager: React.FC<PoseManagerProps> = ({ robot, jointAngles, setJointV
   };
 
   const Load = (name: string) => {
-    const savedPose = loadPose(name);
-    if (!robot || !savedPose) return;
+  const savedPose = loadPose(name);
+  if (!robot || !savedPose) return;
 
-    // Filter only the manipulable joints before loading the pose
-    const filteredPose = Object.entries(savedPose)
-      .filter(([joint]) => manipulableJoints.includes(joint))
-      .reduce((acc, [joint, angle]) => {
-        acc[joint] = angle;
-        return acc;
-      }, {} as Pose);
-    if (filteredPose) {
-      socket.emit("sendPose", filteredPose); // Send the filtered pose to the backend
-    
+  const filteredPose = Object.entries(savedPose)
+    .filter(([joint]) => manipulableJoints.includes(joint))
+    .reduce((acc, [joint, angle]) => {
+      acc[joint] = angle;
+      return acc;
+    }, {} as Pose);
+
+  if (filteredPose) {
+    sendJointPose(filteredPose)
+      .then(() => console.log("Pose sent to robot"))
+      .catch(err => console.error("Failed to send pose", err));
+
     animateToPose(jointAngles, filteredPose, 2000);
-    }
-  };
+  }
+};
 
   const Reset = () => {
     if (!robot) return;
