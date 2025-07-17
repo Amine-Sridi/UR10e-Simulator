@@ -4,6 +4,7 @@ import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import TCPPathLine from './TCPPathLine';
 
+
 interface RobotViewerProps {
   robot: THREE.Group | null;
   isMoving?: boolean;
@@ -13,9 +14,12 @@ const RobotViewer: React.FC<RobotViewerProps> = ({ robot }) => {
   const robotRef = useRef<THREE.Group>(null);
   const [isMoving] = useState(false);
 
+
   if (!robot) {
     return <div>Loading robot...</div>; // Show a loading message if robot is not loaded
   }
+
+  
 
   return (
     <Canvas shadows camera={{ position: [1.5, 2, 2.5], fov: 50 }}>

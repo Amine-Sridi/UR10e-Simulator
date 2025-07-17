@@ -1,27 +1,50 @@
-from rtde import rtde # type: ignore
+from rtde_receive import RTDEReceiveInterface
+import time
+import socket
+import json
 
+def connect_to_ursim(host="127.0.0.1"):
+    try:
+        rtde_r = RTDEReceiveInterface(host)
+        print("✅ Connected to URSim at", host)
+        return rtde_r
+    except Exception as e:
+        print("❌ Failed to connect to URSim:", e)
+        return None
 
-# Replace with your robot IP (inside Docker VM if needed)
-ROBOT_IP = "127.0.0.1"  # or the IP of the Docker container/URSim VM
+def send_joint_angles_to_node(joint_angles, sock):
+    data = {
+        "joint_angles": joint_angles,
+        "timestamp": time.time()
+    }
+    message = json.dumps(data) + "\n"
+    sock.sendall(message.encode())
 
+def print_and_send_joint_angles(rtde_r, sock, interval=0.1):
+    try:
+        while True:
+            joint_angles = rtde_r.getActualQ()
+            print("Current joint angles:", joint_angles)
+            send_joint_angles_to_node(joint_angles, sock)
+            time.sleep(interval)
+    except KeyboardInterrupt:
+        print("🛑 Stopped listening for joint angles.")
+    except Exception as e:
+        print("💥 Error while receiving/sending joint angles:", e)
 
-# Initialize RTDE communication
+if __name__ == "__main__":
+    rtde_r = connect_to_ursim("127.0.0.1")  # Change IP if needed
 
-rtde_c = rtde.RTDE(ROBOT_IP, 30004)  # Port 30004 for RTDE control
-rtde_c.connect()
-rtde_c.is_connected()
-
-# Move to a specific joint configuration
-joint_q = [0.0, -1.57, 1.57, -1.57, -1.57, 0.0]
-
-# Send the move command
-result = rtde_c.send(joint_q)  # a=1.2, v=0.2
-
-if result:
-    print("Move command sent successfully.")
-else:
-    print("Failed to send move command.")
-# Disconnect from RTDE
-
-
-rtde_c.disconnect()
+    # Connect to Node.js TCP server
+    node_host = "192.168.1.26"
+    node_port = 4000
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        sock.connect((node_host, node_port))
+        print(f"🔗 Connected to Node.js server at {node_host}:{node_port}")
+        if rtde_r:
+            print_and_send_joint_angles(rtde_r, sock)
+    except Exception as e:
+        print("❌ Could not connect to Node.js server:", e)
+    finally:
+        sock.close()

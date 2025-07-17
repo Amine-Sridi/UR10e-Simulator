@@ -5,11 +5,11 @@ const cors = require("cors");
 const jointRoutes = require("./routes/jointRoutes");
 const robotRoutes = require("./routes/robotRoutes");
 const { registerRobotSocket } = require("./controllers/robotSocketController");
+const { startRTDEBridgeServer } = require("./sockets/rtdeBridgeSocket");
 
 const app = express();
 const server = http.createServer(app);
 
-// 🟢 WebSocket (socket.io) config
 const io = require("socket.io")(server, {
   cors: {
     origin: "http://localhost:5173",
@@ -18,7 +18,6 @@ const io = require("socket.io")(server, {
   },
 });
 
-// 🟢 Apply CORS middleware before anything else
 app.use(
   cors({
     origin: "http://localhost:5173",
@@ -28,14 +27,11 @@ app.use(
   })
 );
 
-// 🟢 Body parser (after CORS)
 app.use(bodyParser.json());
 
-// 🟢 API routes
 app.use("/api/joint", jointRoutes);
 app.use("/api/robot", robotRoutes);
 
-// 🟢 Fallback CORS handler for unmatched routes or errors
 app.use((req, res, next) => {
   res.header("Access-Control-Allow-Origin", "http://localhost:5173");
   res.header("Access-Control-Allow-Methods", "GET, POST");
@@ -43,10 +39,11 @@ app.use((req, res, next) => {
   next();
 });
 
-// 🟢 Register WebSocket handler
 registerRobotSocket(io);
 
-// 🟢 Start server
+// Start RTDE bridge on all interfaces
+startRTDEBridgeServer(io, 4000, "0.0.0.0");
+
 const PORT = 3001;
 server.listen(PORT, () => {
   console.log(`✅ Server running at http://localhost:${PORT}`);

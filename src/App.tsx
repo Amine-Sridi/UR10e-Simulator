@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import * as THREE from 'three';
+
+
 import { loadURDFRobot } from './utils/urdfLoader';
 import { defaultJointPose } from './utils/ur10eConfig';
 import Navbar from './components/Navbar';
@@ -7,8 +10,6 @@ import ControlPanel from './components/ControlPanel';
 import PoseManager from './components/PoseManager';
 import SequencePlayer from './components/SequencePlayer'; 
 import { PoseProvider } from './context/PoseContext';
-
-import * as THREE from 'three';
 import type { URDFRobot } from 'urdf-loader';
 import './App.css';
 
@@ -16,6 +17,8 @@ const App: React.FC = () => {
   const [robot, setRobot] = useState<URDFRobot | null>(null);
   const [jointAngles, setJointAngles] = useState<{ [jointName: string]: number }>({});
   const [isPoweredOn] = useState(false);
+
+  
 
   useEffect(() => {
     loadURDFRobot(
@@ -43,6 +46,7 @@ const App: React.FC = () => {
     setJointAngles((prev) => ({ ...prev, [jointName]: angleDeg }));
   };
 
+  
 
 
 
