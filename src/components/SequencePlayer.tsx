@@ -3,7 +3,7 @@ import { loadPose } from '../utils/PoseStorage';
 import { animateToPose } from '../utils/animation';
 import '../styles/SequencePlayer.css';
 import { usePoseContext } from '../context/PoseContext';
-import { sendJointPose } from '../api/jointApi'; //
+import { sendJointPose } from '../api/jointApi'; 
 
 interface SequencePlayerProps {
   robot: any;

@@ -13,6 +13,8 @@ import { PoseProvider } from './context/PoseContext';
 import type { URDFRobot } from 'urdf-loader';
 import './App.css';
 
+import io  from "socket.io-client";
+
 const App: React.FC = () => {
   const [robot, setRobot] = useState<URDFRobot | null>(null);
   const [jointAngles, setJointAngles] = useState<{ [jointName: string]: number }>({});
@@ -31,6 +33,35 @@ const App: React.FC = () => {
     );
   }, []);
 
+  useEffect(() => {
+  const socket = io("http://localhost:3001");
+
+  socket.on("robot_state_update", (data: { joint_angles: number[] }) => {
+    
+    const jointNames = [
+      "shoulder_pan_joint",
+      "shoulder_lift_joint",
+      "elbow_joint",
+      "wrist_1_joint",
+      "wrist_2_joint",
+      "wrist_3_joint"
+    ];
+    const angles: { [joint: string]: number } = {};
+    if (Array.isArray(data.joint_angles)) {
+      jointNames.forEach((name, idx) => {
+        
+        angles[name] = (data.joint_angles[idx] * 180) / Math.PI;
+      });
+      setJointAngles(angles);
+    }
+  });
+
+
+  return () => {
+    socket.disconnect();
+  };
+}, []);
+
    
  
 
@@ -42,7 +73,7 @@ const App: React.FC = () => {
     }
 
     const joint = robot.joints[jointName];
-    joint.setJointValue((angleDeg * Math.PI) / 180); // degrees → radians
+    joint.setJointValue((angleDeg * Math.PI) / 180); 
     setJointAngles((prev) => ({ ...prev, [jointName]: angleDeg }));
   };
 
@@ -59,7 +90,7 @@ const App: React.FC = () => {
         <Navbar />
 
         <div className="simulation-area" >
-          <RobotViewer robot={robot as THREE.Group | null} />
+          <RobotViewer robot={robot as THREE.Group | null} jointAngles={jointAngles} />
         </div>  
 
         <div className="control-panel" >

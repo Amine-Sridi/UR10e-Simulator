@@ -1,25 +1,34 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import TCPPathLine from './TCPPathLine';
 
-
 interface RobotViewerProps {
   robot: THREE.Group | null;
+  jointAngles: { [jointName: string]: number }; // Add this prop
   isMoving?: boolean;
 }
 
-const RobotViewer: React.FC<RobotViewerProps> = ({ robot }) => {
+const RobotViewer: React.FC<RobotViewerProps> = ({ robot, jointAngles }) => {
   const robotRef = useRef<THREE.Group>(null);
   const [isMoving] = useState(false);
 
+  // Update robot joints when jointAngles change
+  useEffect(() => {
+    if (robot && (robot as any).joints && jointAngles) {
+      Object.entries(jointAngles).forEach(([name, angleDeg]) => {
+        if ((robot as any).joints[name]) {
+          // Convert degrees to radians if needed
+          (robot as any).joints[name].setJointValue((angleDeg * Math.PI) / 180);
+        }
+      });
+    }
+  }, [jointAngles, robot]);
 
   if (!robot) {
-    return <div>Loading robot...</div>; // Show a loading message if robot is not loaded
+    return <div>Loading robot...</div>;
   }
-
-  
 
   return (
     <Canvas shadows camera={{ position: [1.5, 2, 2.5], fov: 50 }}>
@@ -37,7 +46,7 @@ const RobotViewer: React.FC<RobotViewerProps> = ({ robot }) => {
 
       {/* Render robot */}
       <group ref={robotRef}>
-        {robot && <primitive object={robot} />} {/* Ensure the robot is rendered */}
+        {robot && <primitive object={robot} />}
       </group>
 
       {/* Path line */}

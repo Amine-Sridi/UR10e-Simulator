@@ -46,5 +46,5 @@ startRTDEBridgeServer(io, 4000, "0.0.0.0");
 
 const PORT = 3001;
 server.listen(PORT, () => {
-  console.log(`✅ Server running at http://localhost:${PORT}`);
+  console.log(`Server running at http://localhost:${PORT}`);
 });
