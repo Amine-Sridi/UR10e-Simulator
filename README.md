@@ -19,13 +19,6 @@ Frontend (React) ↔ Backend (Node.js) ↔ Python RTDE Bridge ↔ URSim
 
 ## Quick Start
 
-### Option 1: Complete System Start (Recommended)
-```bash
-# Run the complete startup script
-start-simulator.bat
-```
-
-### Option 2: Manual Start
 ```bash
 # Terminal 1: Start URSim
 docker start ursim
