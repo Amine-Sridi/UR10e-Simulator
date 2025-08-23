@@ -1,0 +1,9 @@
+body {
+  cursor: url("/cursors/normal_black.png"), default;
+}
+
+a,
+button,
+input {
+  cursor: url("/cursors/pointer_black.png"), pointer;
+}

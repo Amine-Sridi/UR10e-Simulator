@@ -1,41 +1,61 @@
-import React, { useState } from 'react';
-import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
-import '../styles/Navbar.css';
-import { powerOn, powerOff } from '../api/robotApi';
-import { brakeRelease } from '../api/robotApi'; // Ensure this import matches your API structure
+import React from 'react';
+import type { NavbarProps } from '../types';
+import '../styles/components/Navbar.css';
 
-const Navbar: React.FC = () => {
-  const [isPoweredOn, setIsPoweredOn] = useState(false);
-
-  const handleTogglePower = async () => {
-  try {
-    if (!isPoweredOn) {
-      await powerOn();       // sends "power on"
-      await brakeRelease();  // sends "brake release"
-    } else {
-      await powerOff();
-    }
-
-    setIsPoweredOn(!isPoweredOn);
-  } catch (err) {
-    console.error("Power toggle failed:", err);
-  }
-};
-
+const Navbar: React.FC<NavbarProps> = ({ 
+  isActive, 
+  isBrakeReleased, 
+  onToggleActive, 
+  onReleaseBrake 
+}) => {
   return (
-    <div className="navbar">
-      <div className="navbar-logo">
-        <img src="/assets/Universal_robots.svg" alt="UR Logo" />
+    <nav className="navbar">
+      <img
+        src="/Universal_robots.svg"
+        alt="Universal Robots Logo"
+        className="navbar-logo-img"
+      />
+      <div className="navbar-logo-text">Universal Robots UR10e</div>
+      <div className="navbar-power-group">
+        <img
+          src="/power.svg"
+          alt="power icon"
+          className="navbar-pawer-icon"
+          onClick={onToggleActive}
+          style={{ cursor: "pointer" }}
+        />
+        <div
+          className={
+            "navbar-power-text" +
+            (isActive
+              ? " navbar-power-text--active"
+              : " navbar-power-text--inactive")
+          }
+        >
+          {isActive
+            ? `UR10e Robot Activated${
+                isBrakeReleased ? " (Brakes released)" : ""
+              }`
+            : "UR10e robot not activated"}
+        </div>
+        {isActive && !isBrakeReleased && (
+          <div>
+            <button
+              className="scenario-button"
+              style={{
+                background: "#22c55e",
+                color: "white",
+                marginLeft: "20px",
+                marginTop: "4px",
+              }}
+              onClick={onReleaseBrake}
+            >
+              Brake release
+            </button>
+          </div>
+        )}
       </div>
-      <h1 className="navbar-title">UR10e Simulator</h1>
-      <button
-        className={`power-button ${isPoweredOn ? 'on' : 'off'}`}
-        onClick={handleTogglePower}
-      >
-        <PowerSettingsNewIcon />
-        <span>{isPoweredOn ? 'Power Off' : 'Power On'}</span>
-      </button>
-    </div>
+    </nav>
   );
 };
 

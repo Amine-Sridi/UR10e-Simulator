@@ -1,25 +1,25 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
-import TCPPathLine from './TCPPathLine';
+import Table from './Table';
 
 interface RobotViewerProps {
   robot: THREE.Group | null;
-  jointAngles: { [jointName: string]: number }; // Add this prop
+  jointAngles: { [jointName: string]: number }; 
+  scenario?: any[];
   isMoving?: boolean;
 }
 
 const RobotViewer: React.FC<RobotViewerProps> = ({ robot, jointAngles }) => {
   const robotRef = useRef<THREE.Group>(null);
-  const [isMoving] = useState(false);
 
-  // Update robot joints when jointAngles change
+  
   useEffect(() => {
     if (robot && (robot as any).joints && jointAngles) {
       Object.entries(jointAngles).forEach(([name, angleDeg]) => {
         if ((robot as any).joints[name]) {
-          // Convert degrees to radians if needed
+          
           (robot as any).joints[name].setJointValue((angleDeg * Math.PI) / 180);
         }
       });
@@ -31,7 +31,7 @@ const RobotViewer: React.FC<RobotViewerProps> = ({ robot, jointAngles }) => {
   }
 
   return (
-    <Canvas shadows camera={{ position: [1.5, 2, 2.5], fov: 50 }}>
+    <Canvas shadows camera={{ position: [2.5, 3, 3.5], fov: 60 }}>
       <ambientLight intensity={0.4} />
       <directionalLight
         castShadow
@@ -43,14 +43,14 @@ const RobotViewer: React.FC<RobotViewerProps> = ({ robot, jointAngles }) => {
       <OrbitControls />
       <gridHelper args={[10, 30]} />
       <axesHelper args={[0.5]} />
-
-      {/* Render robot */}
-      <group ref={robotRef}>
+      
+      {/* Add the cylindrical pedestal that the robot stands on */}
+      <Table />
+      
+      {/* Elevate the robot to sit on top of the cylinder */}
+      <group ref={robotRef} position={[0, 1.0, 0]}>
         {robot && <primitive object={robot} />}
       </group>
-
-      {/* Path line */}
-      <TCPPathLine robot={robot} isMoving={isMoving} />
     </Canvas>
   );
 };

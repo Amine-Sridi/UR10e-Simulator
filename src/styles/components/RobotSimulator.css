@@ -1,0 +1,420 @@
+/* =======================
+   Layout général
+   ======================= */
+.robot-simulator {
+  width: 90%;
+  margin: 10px auto;
+  padding: 30px;
+  background: var(--surface-color);
+  border-radius: 22px;
+}
+
+/* =======================
+   Joint Angles Display
+   ======================= */
+.angles-display {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: var(--background-color);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.angles-display h3 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.angles-inputs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.angle-input {
+  width: 68px;
+  padding: 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  background: white;
+  color: var(--text-primary);
+  text-align: center;
+  font-family: 'Courier New', monospace;
+}
+
+.angle-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(31, 112, 219, 0.1);
+}
+
+/* =======================
+   Global Settings
+   ======================= */
+.global-settings {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: var(--background-color);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.global-settings h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.settings-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.setting-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.setting-group label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  min-width: 80px;
+}
+
+.setting-input {
+  width: 80px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 13px;
+  background: white;
+  color: var(--text-primary);
+}
+
+.setting-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(31, 112, 219, 0.1);
+}
+
+/* =======================
+   Contrôles de scénario
+   ======================= */
+.scenario-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.scenario-button {
+  padding: 10px 20px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+}
+
+.scenario-button:hover {
+  background: #1557a0;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.scenario-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.scenario-button.add-movement {
+  background: var(--primary-color);
+}
+
+.scenario-button.sleep-button {
+  background: #f59e42;
+}
+
+.scenario-button.sleep-button:hover {
+  background: #e8901e;
+}
+
+/* =======================
+   En-tête de section
+   ======================= */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  text-transform: lowercase;
+}
+
+.section-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* =======================
+   Contrôle de répétition
+   ======================= */
+.repetition-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--background-color);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+.scenario-input {
+  width: 50px;
+  padding: 4px 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  font-size: 12px;
+  background: white;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.scenario-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Playback control buttons */
+.scenario-button:not(.add-movement):not(.sleep-button) {
+  min-width: 80px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.reset-scenario-button {
+  padding: 6px 12px;
+  background: #e11d48;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.reset-scenario-button:hover {
+  background: #be1d3a;
+  transform: translateY(-1px);
+}
+
+/* =======================
+   Liste des scénarios
+   ======================= */
+.scenario-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.scenario-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scenario-list::-webkit-scrollbar-track {
+  background: var(--background-color);
+  border-radius: 2px;
+}
+
+.scenario-list::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 2px;
+}
+
+.scenario-list::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+.scenario-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px;
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  cursor: grab;
+  min-height: 60px;
+}
+
+.scenario-item:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.scenario-item.active-step {
+  background: #e3f2fd;
+  border-color: #2196f3;
+  box-shadow: 0 0 8px rgba(33, 150, 243, 0.3);
+}
+
+.scenario-item.dragging {
+  opacity: 0.8;
+  transform: rotate(2deg);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  cursor: grabbing;
+}
+
+.scenario-item-content {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: var(--text-primary);
+  flex: 1;
+  line-height: 1.4;
+}
+
+.scenario-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.scenario-item-button {
+  padding: 4px 8px;
+  background: var(--background-color);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: all 0.2s ease;
+  min-width: 40px;
+}
+
+.scenario-item-button:hover {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.scenario-item-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Inputs inside scenario items */
+.scenario-input {
+  font-family: 'Courier New', monospace;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  padding: 2px 4px;
+  font-size: 11px;
+}
+
+.scenario-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+/* =======================
+   Empty state
+   ======================= */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* =======================
+   Animation pour l'étape active
+   ======================= */
+@keyframes activeStepPulse {
+  0%, 100% {
+    background: #e3f2fd;
+  }
+  50% {
+    background: #bbdefb;
+  }
+}
+
+.scenario-item.active-step {
+  animation: activeStepPulse 2s ease-in-out infinite;
+}
+
+/* =======================
+   Responsive
+   ======================= */
+@media (max-width: 768px) {
+  .robot-simulator {
+    width: 95%;
+    padding: 15px;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .section-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .scenario-controls {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .scenario-button {
+    width: 100%;
+  }
+  
+  .settings-row {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+}
