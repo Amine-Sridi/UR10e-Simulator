@@ -2,6 +2,12 @@
 
 A comprehensive web-based simulator for the Universal Robots UR10e industrial robotic arm with simplified bidirectional communication between URSim and the web interface.
 
+## Demo
+
+
+https://github.com/user-attachments/assets/0713f517-5f9d-4099-9188-d15741013a3d
+
+
 ## Architecture
 
 The simulator uses a streamlined communication flow:
