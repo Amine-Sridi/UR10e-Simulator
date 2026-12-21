@@ -1,0 +1,2424 @@
+{
+ "queries_meta": {
+  "shoulder_lift_bands": {
+   "same_band_feasible": 451,
+   "same_band": 451,
+   "cross_band_feasible": 0,
+   "cross_band": 449
+  },
+  "candidates": 900,
+  "feasible": 451,
+  "infeasible_at_budget": 449,
+  "feasibility_budget_s": 30.0,
+  "sizes": {
+   "profile": 50,
+   "test": 60,
+   "val": 50,
+   "train_extra": 291
+  },
+  "feasibility_paths_failing_dense_recheck": 0
+ },
+ "pyspy_in_solve_fractions": {
+  "samples_in_solve": 7983,
+  "python validator glue": 0.051108605787298006,
+  "exact collision check": 0.948891394212702
+ },
+ "summary": {
+  "queries": 50,
+  "solved": 50,
+  "t_plan_s": {
+   "total": 8.596447443007492,
+   "median": 0.13271446649923746,
+   "p90": 0.35671264030097516,
+   "max": 0.7042708370026958
+  },
+  "t_simplify_total_s": 3.963923686009366,
+  "planning_time_split_s": {
+   "config checks": 0.2391127049922943,
+   "edge checks": 8.102095616606675,
+   "sampling": 0.0,
+   "nearest neighbour": 0.0,
+   "other": 0.2552391214085219
+  },
+  "shortcutting_time_split_s": {
+   "exact checks": 3.8291298465592263,
+   "other": 0.13479383945013979
+  },
+  "planning_checked_states": {
+   "config": {
+    "checked": 2157,
+    "colliding": 1063,
+    "fraction_colliding": 0.49281409364858597
+   },
+   "edge": {
+    "checked": 125011,
+    "colliding": 399,
+    "fraction_colliding": 0.0031917191287166727
+   }
+  },
+  "exact_time_on_colliding_checks_s": 0.17188108196933172,
+  "exact_checks": 188101,
+  "mean_exact_check_us": {
+   "free": 64.33558046836355,
+   "colliding": 107.22463004948953
+  },
+  "amdahl_ceiling_total": 1.0138742559679657,
+  "amdahl_ceiling_per_query": {
+   "median": 1.009884942039821,
+   "max": 1.044583875385253
+  },
+  "breakeven_filter_inference_us": 0.9137701658647839
+ },
+ "per_query": [
+  {
+   "id": 0,
+   "solved": true,
+   "t_plan": 0.09291452799880062,
+   "plan_stats": {
+    "config": {
+     "calls": 23,
+     "exact": 23,
+     "exact_coll": 12,
+     "t_free": 0.0004965459957020357,
+     "t_coll": 0.0014693829907628242,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1427,
+     "exact": 1427,
+     "exact_coll": 2,
+     "t_free": 0.08617673596381792,
+     "t_coll": 0.00015227499898173846,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.08337173399922904,
+   "simplify_stats": {
+    "config": {
+     "calls": 7,
+     "exact": 7,
+     "exact_coll": 0,
+     "t_free": 0.00022538100165547803,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1291,
+     "exact": 1291,
+     "exact_coll": 4,
+     "t_free": 0.08014080899374676,
+     "t_coll": 0.00016943199807428755,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 13.235649483165833
+  },
+  {
+   "id": 1,
+   "solved": true,
+   "t_plan": 0.3663896969992493,
+   "plan_stats": {
+    "config": {
+     "calls": 84,
+     "exact": 84,
+     "exact_coll": 43,
+     "t_free": 0.004131821999180829,
+     "t_coll": 0.00614762601617258,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 5878,
+     "exact": 5878,
+     "exact_coll": 17,
+     "t_free": 0.34400024695059983,
+     "t_coll": 0.0013317859993549064,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.07381631700263824,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 0.00012499500007834285,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 614,
+     "exact": 614,
+     "exact_coll": 0,
+     "t_free": 0.07282018597834394,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 6.145559891379563
+  },
+  {
+   "id": 2,
+   "solved": true,
+   "t_plan": 0.18992019100187463,
+   "plan_stats": {
+    "config": {
+     "calls": 13,
+     "exact": 13,
+     "exact_coll": 7,
+     "t_free": 0.0003895350018865429,
+     "t_coll": 0.0008985299973574001,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1285,
+     "exact": 1285,
+     "exact_coll": 0,
+     "t_free": 0.18628471301417449,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.015729120998003054,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 3.70599991583731e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 495,
+     "exact": 495,
+     "exact_coll": 0,
+     "t_free": 0.015103310957783833,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 4.955699813765287
+  },
+  {
+   "id": 4,
+   "solved": true,
+   "t_plan": 0.13042041300286655,
+   "plan_stats": {
+    "config": {
+     "calls": 25,
+     "exact": 25,
+     "exact_coll": 13,
+     "t_free": 0.00121573999786051,
+     "t_coll": 0.001111606998165371,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2016,
+     "exact": 2016,
+     "exact_coll": 3,
+     "t_free": 0.12402306898729876,
+     "t_coll": 0.0002844320006261114,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.13957477000076324,
+   "simplify_stats": {
+    "config": {
+     "calls": 10,
+     "exact": 10,
+     "exact_coll": 0,
+     "t_free": 0.0009448949967918452,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1471,
+     "exact": 1471,
+     "exact_coll": 6,
+     "t_free": 0.12854447897916543,
+     "t_coll": 0.0005801759980386123,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 17.87721581859688
+  },
+  {
+   "id": 7,
+   "solved": true,
+   "t_plan": 0.12563111599956756,
+   "plan_stats": {
+    "config": {
+     "calls": 12,
+     "exact": 12,
+     "exact_coll": 5,
+     "t_free": 0.00065037999956985,
+     "t_coll": 0.0006134680043032859,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1923,
+     "exact": 1923,
+     "exact_coll": 0,
+     "t_free": 0.12101083695233683,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.1784068409979227,
+   "simplify_stats": {
+    "config": {
+     "calls": 6,
+     "exact": 6,
+     "exact_coll": 0,
+     "t_free": 0.0006555340005434118,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1973,
+     "exact": 1973,
+     "exact_coll": 3,
+     "t_free": 0.17355941603091196,
+     "t_coll": 9.321500328951515e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 15.691504504957702
+  },
+  {
+   "id": 8,
+   "solved": true,
+   "t_plan": 0.10608880400104681,
+   "plan_stats": {
+    "config": {
+     "calls": 45,
+     "exact": 45,
+     "exact_coll": 26,
+     "t_free": 0.0009780200089153368,
+     "t_coll": 0.002557906998845283,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1829,
+     "exact": 1829,
+     "exact_coll": 7,
+     "t_free": 0.09702987099080929,
+     "t_coll": 0.0011874070005433168,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.0736627469996165,
+   "simplify_stats": {
+    "config": {
+     "calls": 5,
+     "exact": 5,
+     "exact_coll": 0,
+     "t_free": 0.00013795999984722584,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1397,
+     "exact": 1397,
+     "exact_coll": 3,
+     "t_free": 0.07102465188654605,
+     "t_coll": 3.8541002140846103e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 13.779616130456807
+  },
+  {
+   "id": 12,
+   "solved": true,
+   "t_plan": 0.07840626899997005,
+   "plan_stats": {
+    "config": {
+     "calls": 30,
+     "exact": 30,
+     "exact_coll": 12,
+     "t_free": 0.0004689149973273743,
+     "t_coll": 0.0009204130037687719,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2924,
+     "exact": 2924,
+     "exact_coll": 4,
+     "t_free": 0.07112154308197205,
+     "t_coll": 0.0005274660034046974,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.09312114999920595,
+   "simplify_stats": {
+    "config": {
+     "calls": 8,
+     "exact": 8,
+     "exact_coll": 0,
+     "t_free": 0.0002555089959059842,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 3101,
+     "exact": 3101,
+     "exact_coll": 4,
+     "t_free": 0.08768194215736003,
+     "t_coll": 0.0005375679975259118,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 15.671311591426278
+  },
+  {
+   "id": 14,
+   "solved": true,
+   "t_plan": 0.10539047999918694,
+   "plan_stats": {
+    "config": {
+     "calls": 11,
+     "exact": 11,
+     "exact_coll": 4,
+     "t_free": 0.00043849400390172377,
+     "t_coll": 0.00046305200157803483,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1560,
+     "exact": 1560,
+     "exact_coll": 1,
+     "t_free": 0.10152480908436701,
+     "t_coll": 0.0002438569972582627,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.0841845100003411,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 7.798099977662787e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 829,
+     "exact": 829,
+     "exact_coll": 0,
+     "t_free": 0.08288459897812572,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 8.293831199694726
+  },
+  {
+   "id": 15,
+   "solved": true,
+   "t_plan": 0.14344586299921502,
+   "plan_stats": {
+    "config": {
+     "calls": 16,
+     "exact": 16,
+     "exact_coll": 7,
+     "t_free": 0.0006803640026191715,
+     "t_coll": 0.0007592980036861263,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1022,
+     "exact": 1022,
+     "exact_coll": 2,
+     "t_free": 0.1383795120054856,
+     "t_coll": 0.0004379559977678582,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.0018857650029531214,
+   "simplify_stats": {
+    "config": {
+     "calls": 3,
+     "exact": 3,
+     "exact_coll": 0,
+     "t_free": 0.00011409699800424278,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 12,
+     "exact": 12,
+     "exact_coll": 3,
+     "t_free": 0.0006298420048551634,
+     "t_coll": 0.0006090280003263615,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 10.21051377823078
+  },
+  {
+   "id": 19,
+   "solved": true,
+   "t_plan": 0.1873681149991171,
+   "plan_stats": {
+    "config": {
+     "calls": 44,
+     "exact": 44,
+     "exact_coll": 18,
+     "t_free": 0.002067321001959499,
+     "t_coll": 0.0017604459972062614,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 3091,
+     "exact": 3091,
+     "exact_coll": 9,
+     "t_free": 0.17775475289818132,
+     "t_coll": 0.0005122719958308153,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.20100679799725185,
+   "simplify_stats": {
+    "config": {
+     "calls": 11,
+     "exact": 11,
+     "exact_coll": 0,
+     "t_free": 0.0008508409919159021,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2223,
+     "exact": 2223,
+     "exact_coll": 7,
+     "t_free": 0.19322716807437246,
+     "t_coll": 0.0012653999983740505,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 21.942080347013178
+  },
+  {
+   "id": 20,
+   "solved": true,
+   "t_plan": 0.06677815500006545,
+   "plan_stats": {
+    "config": {
+     "calls": 14,
+     "exact": 14,
+     "exact_coll": 1,
+     "t_free": 0.0013802989960822742,
+     "t_coll": 0.00038386899905162863,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1866,
+     "exact": 1866,
+     "exact_coll": 3,
+     "t_free": 0.06106372701833607,
+     "t_coll": 0.00014783699589315802,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.058485081000981154,
+   "simplify_stats": {
+    "config": {
+     "calls": 6,
+     "exact": 6,
+     "exact_coll": 0,
+     "t_free": 0.00033365800481988117,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1747,
+     "exact": 1747,
+     "exact_coll": 4,
+     "t_free": 0.05436517414273112,
+     "t_coll": 0.00021598799867206253,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 17.324132414079052
+  },
+  {
+   "id": 25,
+   "solved": true,
+   "t_plan": 0.358111153000209,
+   "plan_stats": {
+    "config": {
+     "calls": 93,
+     "exact": 93,
+     "exact_coll": 51,
+     "t_free": 0.004015316993900342,
+     "t_coll": 0.005559610981435981,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 4902,
+     "exact": 4902,
+     "exact_coll": 20,
+     "t_free": 0.3359480920371425,
+     "t_coll": 0.002123192996805301,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.2866334909995203,
+   "simplify_stats": {
+    "config": {
+     "calls": 8,
+     "exact": 8,
+     "exact_coll": 0,
+     "t_free": 0.00029391499992925674,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 3091,
+     "exact": 3091,
+     "exact_coll": 5,
+     "t_free": 0.2784475789885619,
+     "t_coll": 0.00015002399959485047,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 21.96480112316803
+  },
+  {
+   "id": 27,
+   "solved": true,
+   "t_plan": 0.13168451899764477,
+   "plan_stats": {
+    "config": {
+     "calls": 20,
+     "exact": 20,
+     "exact_coll": 10,
+     "t_free": 0.0003048189973924309,
+     "t_coll": 0.0012397919927025214,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1378,
+     "exact": 1378,
+     "exact_coll": 2,
+     "t_free": 0.12649850108573446,
+     "t_coll": 9.908599895425141e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.010507721999601927,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 4.6995002776384354e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 563,
+     "exact": 563,
+     "exact_coll": 0,
+     "t_free": 0.009776141989277676,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 5.630431778446347
+  },
+  {
+   "id": 28,
+   "solved": true,
+   "t_plan": 0.042681855000409996,
+   "plan_stats": {
+    "config": {
+     "calls": 19,
+     "exact": 19,
+     "exact_coll": 11,
+     "t_free": 0.0004944949978380464,
+     "t_coll": 0.0012312460057728458,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1108,
+     "exact": 1108,
+     "exact_coll": 2,
+     "t_free": 0.037714596968726255,
+     "t_coll": 0.00040990699926624075,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.027788261002569925,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 4.649399852496572e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 601,
+     "exact": 601,
+     "exact_coll": 0,
+     "t_free": 0.02688064696485526,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 6.012589638390531
+  },
+  {
+   "id": 31,
+   "solved": true,
+   "t_plan": 0.08915609300311189,
+   "plan_stats": {
+    "config": {
+     "calls": 18,
+     "exact": 18,
+     "exact_coll": 8,
+     "t_free": 0.0002951909955299925,
+     "t_coll": 0.0013182349903217983,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1697,
+     "exact": 1697,
+     "exact_coll": 2,
+     "t_free": 0.08450004500991781,
+     "t_coll": 0.00011393400200176984,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.006341804000840057,
+   "simplify_stats": {
+    "config": {
+     "calls": 6,
+     "exact": 6,
+     "exact_coll": 0,
+     "t_free": 0.0001380849935230799,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 214,
+     "exact": 214,
+     "exact_coll": 5,
+     "t_free": 0.004252422986610327,
+     "t_coll": 0.0003995520019088872,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 16.07703251345859
+  },
+  {
+   "id": 32,
+   "solved": true,
+   "t_plan": 0.13374441400083015,
+   "plan_stats": {
+    "config": {
+     "calls": 21,
+     "exact": 21,
+     "exact_coll": 9,
+     "t_free": 0.001043409985868493,
+     "t_coll": 0.0015873830125201494,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1591,
+     "exact": 1591,
+     "exact_coll": 3,
+     "t_free": 0.12718771307118004,
+     "t_coll": 0.00017268800729652867,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.040427274001558544,
+   "simplify_stats": {
+    "config": {
+     "calls": 8,
+     "exact": 8,
+     "exact_coll": 0,
+     "t_free": 0.00032985499638016336,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 692,
+     "exact": 692,
+     "exact_coll": 5,
+     "t_free": 0.03783819408272393,
+     "t_coll": 0.00026101099865627475,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 13.517553161257927
+  },
+  {
+   "id": 33,
+   "solved": true,
+   "t_plan": 0.10368745800224133,
+   "plan_stats": {
+    "config": {
+     "calls": 17,
+     "exact": 17,
+     "exact_coll": 6,
+     "t_free": 0.0004760830051964149,
+     "t_coll": 0.00024179100364563055,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1260,
+     "exact": 1260,
+     "exact_coll": 2,
+     "t_free": 0.1000890339128091,
+     "t_coll": 0.00021562900292337872,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.011944505000428762,
+   "simplify_stats": {
+    "config": {
+     "calls": 3,
+     "exact": 3,
+     "exact_coll": 0,
+     "t_free": 8.597900159657001e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 612,
+     "exact": 612,
+     "exact_coll": 2,
+     "t_free": 0.010516672973608365,
+     "t_coll": 1.7266000213567168e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 11.770826477727153
+  },
+  {
+   "id": 35,
+   "solved": true,
+   "t_plan": 0.08489017299871193,
+   "plan_stats": {
+    "config": {
+     "calls": 10,
+     "exact": 10,
+     "exact_coll": 3,
+     "t_free": 0.0002932150055130478,
+     "t_coll": 0.00024002500140341,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1098,
+     "exact": 1098,
+     "exact_coll": 1,
+     "t_free": 0.08240596092582564,
+     "t_coll": 0.0001328309990640264,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.086852838001505,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 4.713499947683886e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 862,
+     "exact": 862,
+     "exact_coll": 0,
+     "t_free": 0.0856030960494536,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 8.622098511664904
+  },
+  {
+   "id": 38,
+   "solved": true,
+   "t_plan": 0.2727025410022179,
+   "plan_stats": {
+    "config": {
+     "calls": 175,
+     "exact": 175,
+     "exact_coll": 91,
+     "t_free": 0.013288371988892322,
+     "t_coll": 0.010291513011907227,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 5585,
+     "exact": 5585,
+     "exact_coll": 40,
+     "t_free": 0.2326947351975832,
+     "t_coll": 0.002650355989317177,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.062026694999076426,
+   "simplify_stats": {
+    "config": {
+     "calls": 11,
+     "exact": 11,
+     "exact_coll": 0,
+     "t_free": 0.0011433220061007887,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1874,
+     "exact": 1874,
+     "exact_coll": 7,
+     "t_free": 0.05516304907723679,
+     "t_coll": 0.0001696739964245353,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 24.453306360922458
+  },
+  {
+   "id": 39,
+   "solved": true,
+   "t_plan": 0.3111019110001507,
+   "plan_stats": {
+    "config": {
+     "calls": 98,
+     "exact": 98,
+     "exact_coll": 44,
+     "t_free": 0.004413067988934927,
+     "t_coll": 0.004902013999526389,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 4614,
+     "exact": 4614,
+     "exact_coll": 25,
+     "t_free": 0.2899909869374824,
+     "t_coll": 0.002017599999817321,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.07483874800163903,
+   "simplify_stats": {
+    "config": {
+     "calls": 8,
+     "exact": 8,
+     "exact_coll": 0,
+     "t_free": 0.000631884002359584,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1335,
+     "exact": 1335,
+     "exact_coll": 5,
+     "t_free": 0.06985069402799127,
+     "t_coll": 0.0002550850076659117,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 16.915983199996475
+  },
+  {
+   "id": 40,
+   "solved": true,
+   "t_plan": 0.11335556699850713,
+   "plan_stats": {
+    "config": {
+     "calls": 16,
+     "exact": 16,
+     "exact_coll": 8,
+     "t_free": 0.0008956919955380727,
+     "t_coll": 0.0007995250052772462,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1466,
+     "exact": 1466,
+     "exact_coll": 1,
+     "t_free": 0.10799248302646447,
+     "t_coll": 0.00011023000115528703,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.036562081000738544,
+   "simplify_stats": {
+    "config": {
+     "calls": 5,
+     "exact": 5,
+     "exact_coll": 0,
+     "t_free": 0.00023301599867409095,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 693,
+     "exact": 693,
+     "exact_coll": 4,
+     "t_free": 0.034358648998022545,
+     "t_coll": 0.0002706679988477845,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 12.485756847344213
+  },
+  {
+   "id": 41,
+   "solved": true,
+   "t_plan": 0.07692556100300862,
+   "plan_stats": {
+    "config": {
+     "calls": 5,
+     "exact": 5,
+     "exact_coll": 0,
+     "t_free": 0.0004890770032943692,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 919,
+     "exact": 919,
+     "exact_coll": 0,
+     "t_free": 0.07411654301540693,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.0583002099992882,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 2.692099951673299e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 615,
+     "exact": 615,
+     "exact_coll": 0,
+     "t_free": 0.057288543986942386,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 6.152236899248582
+  },
+  {
+   "id": 42,
+   "solved": true,
+   "t_plan": 0.2394081999991613,
+   "plan_stats": {
+    "config": {
+     "calls": 6,
+     "exact": 6,
+     "exact_coll": 1,
+     "t_free": 0.000499609002872603,
+     "t_coll": 0.00026752700068755075,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 915,
+     "exact": 915,
+     "exact_coll": 0,
+     "t_free": 0.23574676792122773,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.017437161000998458,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 5.3588999435305595e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 718,
+     "exact": 718,
+     "exact_coll": 0,
+     "t_free": 0.016207808985200245,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 7.188342885724495
+  },
+  {
+   "id": 43,
+   "solved": true,
+   "t_plan": 0.06415382599880104,
+   "plan_stats": {
+    "config": {
+     "calls": 18,
+     "exact": 18,
+     "exact_coll": 10,
+     "t_free": 0.0006148899992695078,
+     "t_coll": 0.001568174997373717,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1169,
+     "exact": 1169,
+     "exact_coll": 1,
+     "t_free": 0.05986398498498602,
+     "t_coll": 7.494400051655248e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.03225471399855451,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 8.661000174470246e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 748,
+     "exact": 748,
+     "exact_coll": 0,
+     "t_free": 0.031085600039659766,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 7.483736355249898
+  },
+  {
+   "id": 45,
+   "solved": true,
+   "t_plan": 0.16928121699675103,
+   "plan_stats": {
+    "config": {
+     "calls": 15,
+     "exact": 15,
+     "exact_coll": 3,
+     "t_free": 0.00025210399689967744,
+     "t_coll": 0.0003577550014597364,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2444,
+     "exact": 2444,
+     "exact_coll": 1,
+     "t_free": 0.16503895705318428,
+     "t_coll": 0.00011683499906212091,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.0788759739989473,
+   "simplify_stats": {
+    "config": {
+     "calls": 5,
+     "exact": 5,
+     "exact_coll": 0,
+     "t_free": 0.0001231579990417231,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1501,
+     "exact": 1501,
+     "exact_coll": 3,
+     "t_free": 0.07558141300614807,
+     "t_coll": 0.0002501519957149867,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 13.412538361278802
+  },
+  {
+   "id": 47,
+   "solved": true,
+   "t_plan": 0.16143015799752902,
+   "plan_stats": {
+    "config": {
+     "calls": 51,
+     "exact": 51,
+     "exact_coll": 23,
+     "t_free": 0.0014513369933411013,
+     "t_coll": 0.00256372700096108,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 3262,
+     "exact": 3262,
+     "exact_coll": 11,
+     "t_free": 0.15026473606849322,
+     "t_coll": 0.001515479994850466,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.07674524300091434,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 3.69910012523178e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 733,
+     "exact": 733,
+     "exact_coll": 0,
+     "t_free": 0.07555806794334785,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 7.3377949602040475
+  },
+  {
+   "id": 49,
+   "solved": true,
+   "t_plan": 0.1804171479998331,
+   "plan_stats": {
+    "config": {
+     "calls": 27,
+     "exact": 27,
+     "exact_coll": 16,
+     "t_free": 0.0005586150036833715,
+     "t_coll": 0.0013293280026118737,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2350,
+     "exact": 2350,
+     "exact_coll": 2,
+     "t_free": 0.17410128393021296,
+     "t_coll": 0.00014465899948845617,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.05087219499910134,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 3.617699985625222e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 544,
+     "exact": 544,
+     "exact_coll": 0,
+     "t_free": 0.050075821025529876,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 5.440334484204967
+  },
+  {
+   "id": 51,
+   "solved": true,
+   "t_plan": 0.0708553500007838,
+   "plan_stats": {
+    "config": {
+     "calls": 7,
+     "exact": 7,
+     "exact_coll": 0,
+     "t_free": 0.0007989499972609337,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1258,
+     "exact": 1258,
+     "exact_coll": 0,
+     "t_free": 0.06744712294312194,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.021654775002389215,
+   "simplify_stats": {
+    "config": {
+     "calls": 4,
+     "exact": 4,
+     "exact_coll": 0,
+     "t_free": 8.403600077144802e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 692,
+     "exact": 692,
+     "exact_coll": 3,
+     "t_free": 0.019881678937963443,
+     "t_coll": 7.543800529674627e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 12.596174558027863
+  },
+  {
+   "id": 54,
+   "solved": true,
+   "t_plan": 0.17665696000040043,
+   "plan_stats": {
+    "config": {
+     "calls": 36,
+     "exact": 36,
+     "exact_coll": 18,
+     "t_free": 0.002961945992865367,
+     "t_coll": 0.0022599869989790022,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 3080,
+     "exact": 3080,
+     "exact_coll": 4,
+     "t_free": 0.16572520194677054,
+     "t_coll": 0.0005123240007378627,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.13625398300064262,
+   "simplify_stats": {
+    "config": {
+     "calls": 8,
+     "exact": 8,
+     "exact_coll": 0,
+     "t_free": 0.0020241620040906128,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1934,
+     "exact": 1934,
+     "exact_coll": 5,
+     "t_free": 0.12936967799760168,
+     "t_coll": 0.0005692200029443484,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 20.19328095535528
+  },
+  {
+   "id": 56,
+   "solved": true,
+   "t_plan": 0.28829476600003545,
+   "plan_stats": {
+    "config": {
+     "calls": 63,
+     "exact": 63,
+     "exact_coll": 28,
+     "t_free": 0.006397112996637588,
+     "t_coll": 0.0033484730156487785,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 4633,
+     "exact": 4633,
+     "exact_coll": 12,
+     "t_free": 0.2697962249840202,
+     "t_coll": 0.0014110410011198837,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.14556022800024948,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 9.148699973593466e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1402,
+     "exact": 1402,
+     "exact_coll": 0,
+     "t_free": 0.14337173804233316,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 14.027180645735221
+  },
+  {
+   "id": 58,
+   "solved": true,
+   "t_plan": 0.4068798799999058,
+   "plan_stats": {
+    "config": {
+     "calls": 137,
+     "exact": 137,
+     "exact_coll": 80,
+     "t_free": 0.019925680993765127,
+     "t_coll": 0.0077828689936723094,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 5097,
+     "exact": 5097,
+     "exact_coll": 25,
+     "t_free": 0.36457026709467755,
+     "t_coll": 0.0023111929913284257,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.09467392200167524,
+   "simplify_stats": {
+    "config": {
+     "calls": 10,
+     "exact": 10,
+     "exact_coll": 0,
+     "t_free": 0.0028655930000240915,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1983,
+     "exact": 1983,
+     "exact_coll": 5,
+     "t_free": 0.08687874303359422,
+     "t_coll": 0.00042242699782946147,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 14.926310833221834
+  },
+  {
+   "id": 59,
+   "solved": true,
+   "t_plan": 0.24964403199919616,
+   "plan_stats": {
+    "config": {
+     "calls": 29,
+     "exact": 29,
+     "exact_coll": 14,
+     "t_free": 0.0018363870040047914,
+     "t_coll": 0.0016287699982058257,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2084,
+     "exact": 2084,
+     "exact_coll": 4,
+     "t_free": 0.24159214694736875,
+     "t_coll": 0.0002969330016640015,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.18999695599995903,
+   "simplify_stats": {
+    "config": {
+     "calls": 8,
+     "exact": 8,
+     "exact_coll": 0,
+     "t_free": 0.0014292830019257963,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1661,
+     "exact": 1661,
+     "exact_coll": 5,
+     "t_free": 0.18296684802044183,
+     "t_coll": 0.0005848359978699591,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 18.82252373537888
+  },
+  {
+   "id": 60,
+   "solved": true,
+   "t_plan": 0.12420341599863605,
+   "plan_stats": {
+    "config": {
+     "calls": 103,
+     "exact": 103,
+     "exact_coll": 44,
+     "t_free": 0.005111908991239034,
+     "t_coll": 0.00495626399788307,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2547,
+     "exact": 2547,
+     "exact_coll": 30,
+     "t_free": 0.10541625907353591,
+     "t_coll": 0.0018277119743288495,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.034742657000606414,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 5.96229983784724e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 856,
+     "exact": 856,
+     "exact_coll": 0,
+     "t_free": 0.03363552898008493,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 8.563004002841659
+  },
+  {
+   "id": 64,
+   "solved": true,
+   "t_plan": 0.17180649700094364,
+   "plan_stats": {
+    "config": {
+     "calls": 45,
+     "exact": 45,
+     "exact_coll": 24,
+     "t_free": 0.0010958800157823134,
+     "t_coll": 0.0029879589928896166,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 3443,
+     "exact": 3443,
+     "exact_coll": 5,
+     "t_free": 0.16128785087130382,
+     "t_coll": 0.00035389099502936006,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.06910275100017316,
+   "simplify_stats": {
+    "config": {
+     "calls": 9,
+     "exact": 9,
+     "exact_coll": 0,
+     "t_free": 0.0007278760058397893,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2562,
+     "exact": 2562,
+     "exact_coll": 5,
+     "t_free": 0.06320489905920113,
+     "t_coll": 0.00048251799671561457,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 17.269546233790336
+  },
+  {
+   "id": 66,
+   "solved": true,
+   "t_plan": 0.10116591299811262,
+   "plan_stats": {
+    "config": {
+     "calls": 8,
+     "exact": 8,
+     "exact_coll": 1,
+     "t_free": 0.0007659509974473622,
+     "t_coll": 0.00010510100037208758,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1875,
+     "exact": 1875,
+     "exact_coll": 0,
+     "t_free": 0.09732491997419856,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.07344957799796248,
+   "simplify_stats": {
+    "config": {
+     "calls": 8,
+     "exact": 8,
+     "exact_coll": 0,
+     "t_free": 0.0012851040046371054,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2822,
+     "exact": 2822,
+     "exact_coll": 4,
+     "t_free": 0.0673447451008542,
+     "t_coll": 9.226000111084431e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 18.31108207179753
+  },
+  {
+   "id": 67,
+   "solved": true,
+   "t_plan": 0.08603265599958831,
+   "plan_stats": {
+    "config": {
+     "calls": 10,
+     "exact": 10,
+     "exact_coll": 3,
+     "t_free": 0.0016064820047176909,
+     "t_coll": 0.000883892997080693,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1048,
+     "exact": 1048,
+     "exact_coll": 1,
+     "t_free": 0.08117107292855508,
+     "t_coll": 7.991199890966527e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.0464543819980463,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 0.0004870240009040572,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 631,
+     "exact": 631,
+     "exact_coll": 0,
+     "t_free": 0.04505667896955856,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 6.310975841303004
+  },
+  {
+   "id": 69,
+   "solved": true,
+   "t_plan": 0.1379425920022186,
+   "plan_stats": {
+    "config": {
+     "calls": 10,
+     "exact": 10,
+     "exact_coll": 1,
+     "t_free": 0.0005009359956602566,
+     "t_coll": 0.00023500300085288472,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1684,
+     "exact": 1684,
+     "exact_coll": 2,
+     "t_free": 0.13420928790947073,
+     "t_coll": 0.0001594969980942551,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.02751541600082419,
+   "simplify_stats": {
+    "config": {
+     "calls": 4,
+     "exact": 4,
+     "exact_coll": 0,
+     "t_free": 0.0007340179981838446,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 341,
+     "exact": 341,
+     "exact_coll": 2,
+     "t_free": 0.025451580997469136,
+     "t_coll": 0.0002912319978349842,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 9.679855968888603
+  },
+  {
+   "id": 71,
+   "solved": true,
+   "t_plan": 0.14729228600117494,
+   "plan_stats": {
+    "config": {
+     "calls": 14,
+     "exact": 14,
+     "exact_coll": 5,
+     "t_free": 0.0003340179973747581,
+     "t_coll": 0.0003475280027487315,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1280,
+     "exact": 1280,
+     "exact_coll": 2,
+     "t_free": 0.14371595812554006,
+     "t_coll": 0.00016631799735478126,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.07701769999766839,
+   "simplify_stats": {
+    "config": {
+     "calls": 4,
+     "exact": 4,
+     "exact_coll": 0,
+     "t_free": 0.00012869499914813787,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 746,
+     "exact": 746,
+     "exact_coll": 3,
+     "t_free": 0.07410974401864223,
+     "t_coll": 0.00028563099476741627,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 12.780913631253151
+  },
+  {
+   "id": 73,
+   "solved": true,
+   "t_plan": 0.018370673999015708,
+   "plan_stats": {
+    "config": {
+     "calls": 11,
+     "exact": 11,
+     "exact_coll": 4,
+     "t_free": 0.0002106569954776205,
+     "t_coll": 0.0008250110004155431,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 863,
+     "exact": 863,
+     "exact_coll": 1,
+     "t_free": 0.015849159030040028,
+     "t_coll": 4.294199970900081e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.015693716999521712,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 4.815600186702795e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 654,
+     "exact": 654,
+     "exact_coll": 0,
+     "t_free": 0.014722769021318527,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 6.548755075859733
+  },
+  {
+   "id": 78,
+   "solved": true,
+   "t_plan": 0.054636143999232445,
+   "plan_stats": {
+    "config": {
+     "calls": 9,
+     "exact": 9,
+     "exact_coll": 1,
+     "t_free": 0.0003082289949816186,
+     "t_coll": 0.0001504419997218065,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1648,
+     "exact": 1648,
+     "exact_coll": 1,
+     "t_free": 0.05025417290380574,
+     "t_coll": 2.4548000510549173e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.040295042999787256,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 5.012600013287738e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1349,
+     "exact": 1349,
+     "exact_coll": 0,
+     "t_free": 0.03833784008020302,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 13.499394237329723
+  },
+  {
+   "id": 79,
+   "solved": true,
+   "t_plan": 0.1612601619999623,
+   "plan_stats": {
+    "config": {
+     "calls": 86,
+     "exact": 86,
+     "exact_coll": 48,
+     "t_free": 0.0028567980116349645,
+     "t_coll": 0.007930783012852771,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 3790,
+     "exact": 3790,
+     "exact_coll": 15,
+     "t_free": 0.140009451941296,
+     "t_coll": 0.0005432689940789714,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.10561089800103218,
+   "simplify_stats": {
+    "config": {
+     "calls": 12,
+     "exact": 12,
+     "exact_coll": 0,
+     "t_free": 0.0006711419991916046,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2153,
+     "exact": 2153,
+     "exact_coll": 7,
+     "t_free": 0.09949313495962997,
+     "t_coll": 0.00044631699711317196,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 19.819446787963578
+  },
+  {
+   "id": 82,
+   "solved": true,
+   "t_plan": 0.1542079780010681,
+   "plan_stats": {
+    "config": {
+     "calls": 9,
+     "exact": 9,
+     "exact_coll": 3,
+     "t_free": 0.0002457449991197791,
+     "t_coll": 0.00016267299724859186,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1690,
+     "exact": 1690,
+     "exact_coll": 0,
+     "t_free": 0.15080072596902028,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.1319638990025851,
+   "simplify_stats": {
+    "config": {
+     "calls": 5,
+     "exact": 5,
+     "exact_coll": 0,
+     "t_free": 0.00021320200175978243,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1124,
+     "exact": 1124,
+     "exact_coll": 4,
+     "t_free": 0.12867379610179341,
+     "t_coll": 6.490200030384585e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 16.91110527228897
+  },
+  {
+   "id": 85,
+   "solved": true,
+   "t_plan": 0.08033827899998869,
+   "plan_stats": {
+    "config": {
+     "calls": 12,
+     "exact": 12,
+     "exact_coll": 4,
+     "t_free": 0.002420435001113219,
+     "t_coll": 0.0005883299963898025,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1527,
+     "exact": 1527,
+     "exact_coll": 1,
+     "t_free": 0.0745721019229677,
+     "t_coll": 5.28029995621182e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.059034232999692904,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 0.0007883250000304542,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 803,
+     "exact": 803,
+     "exact_coll": 0,
+     "t_free": 0.05714966399682453,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 8.035629860075646
+  },
+  {
+   "id": 86,
+   "solved": true,
+   "t_plan": 0.12016153000149643,
+   "plan_stats": {
+    "config": {
+     "calls": 9,
+     "exact": 9,
+     "exact_coll": 1,
+     "t_free": 0.0009046589948411565,
+     "t_coll": 7.715600077062845e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1637,
+     "exact": 1637,
+     "exact_coll": 1,
+     "t_free": 0.11618439501398825,
+     "t_coll": 2.0936000510118902e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.06887055200058967,
+   "simplify_stats": {
+    "config": {
+     "calls": 5,
+     "exact": 5,
+     "exact_coll": 0,
+     "t_free": 0.00012987800073460676,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 710,
+     "exact": 710,
+     "exact_coll": 4,
+     "t_free": 0.06656343302529422,
+     "t_coll": 0.0002034110002568923,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 12.572886712703331
+  },
+  {
+   "id": 91,
+   "solved": true,
+   "t_plan": 0.3565572500010603,
+   "plan_stats": {
+    "config": {
+     "calls": 69,
+     "exact": 69,
+     "exact_coll": 28,
+     "t_free": 0.0037011930071457755,
+     "t_coll": 0.0036304639834270347,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 5221,
+     "exact": 5221,
+     "exact_coll": 15,
+     "t_free": 0.33985272704740055,
+     "t_coll": 0.001492322000558488,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.2197228470031405,
+   "simplify_stats": {
+    "config": {
+     "calls": 11,
+     "exact": 11,
+     "exact_coll": 0,
+     "t_free": 0.0013270169984025415,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2619,
+     "exact": 2619,
+     "exact_coll": 6,
+     "t_free": 0.2124067029217258,
+     "t_coll": 0.0010388829978182912,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 21.748274421191958
+  },
+  {
+   "id": 93,
+   "solved": true,
+   "t_plan": 0.4342588510007772,
+   "plan_stats": {
+    "config": {
+     "calls": 106,
+     "exact": 106,
+     "exact_coll": 63,
+     "t_free": 0.003573707985196961,
+     "t_coll": 0.00835583002117346,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 6457,
+     "exact": 6457,
+     "exact_coll": 17,
+     "t_free": 0.40996350705245277,
+     "t_coll": 0.0008933949975471478,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.0162860290001845,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 4.066700057592243e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 815,
+     "exact": 815,
+     "exact_coll": 0,
+     "t_free": 0.015214317027130164,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 8.15985227534709
+  },
+  {
+   "id": 94,
+   "solved": true,
+   "t_plan": 0.12263267700109282,
+   "plan_stats": {
+    "config": {
+     "calls": 11,
+     "exact": 11,
+     "exact_coll": 4,
+     "t_free": 0.0010722440056269988,
+     "t_coll": 0.0003715489983733278,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1635,
+     "exact": 1635,
+     "exact_coll": 0,
+     "t_free": 0.11894120811848552,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.10365171800003736,
+   "simplify_stats": {
+    "config": {
+     "calls": 5,
+     "exact": 5,
+     "exact_coll": 0,
+     "t_free": 0.0013882040002499707,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1077,
+     "exact": 1077,
+     "exact_coll": 4,
+     "t_free": 0.09890550095951767,
+     "t_coll": 0.000509350993525004,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 16.364738646347618
+  },
+  {
+   "id": 96,
+   "solved": true,
+   "t_plan": 0.037522882001212565,
+   "plan_stats": {
+    "config": {
+     "calls": 12,
+     "exact": 12,
+     "exact_coll": 5,
+     "t_free": 0.0003443850000621751,
+     "t_coll": 0.0008524920049239881,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 1039,
+     "exact": 1039,
+     "exact_coll": 1,
+     "t_free": 0.03373498001383268,
+     "t_coll": 5.038500239606947e-05,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.008087315000011586,
+   "simplify_stats": {
+    "config": {
+     "calls": 1,
+     "exact": 1,
+     "exact_coll": 0,
+     "t_free": 8.0261001130566e-05,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 411,
+     "exact": 411,
+     "exact_coll": 0,
+     "t_free": 0.007361249030509498,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 4.110047024315852
+  },
+  {
+   "id": 98,
+   "solved": true,
+   "t_plan": 0.7042708370026958,
+   "plan_stats": {
+    "config": {
+     "calls": 361,
+     "exact": 361,
+     "exact_coll": 202,
+     "t_free": 0.012982917996851029,
+     "t_coll": 0.020450984015042195,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 7983,
+     "exact": 7983,
+     "exact_coll": 87,
+     "t_free": 0.6407755577311036,
+     "t_coll": 0.01045815100587788,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.29738629100029357,
+   "simplify_stats": {
+    "config": {
+     "calls": 12,
+     "exact": 12,
+     "exact_coll": 0,
+     "t_free": 0.002329385999473743,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2194,
+     "exact": 2194,
+     "exact_coll": 8,
+     "t_free": 0.28919296998356003,
+     "t_coll": 0.0006828039950050879,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 21.501912688694517
+  },
+  {
+   "id": 99,
+   "solved": true,
+   "t_plan": 0.2659704059988144,
+   "plan_stats": {
+    "config": {
+     "calls": 74,
+     "exact": 74,
+     "exact_coll": 40,
+     "t_free": 0.0042077950020029675,
+     "t_coll": 0.004151149005338084,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 2913,
+     "exact": 2913,
+     "exact_coll": 14,
+     "t_free": 0.24852029202884296,
+     "t_coll": 0.0024365550016227644,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "t_simplify": 0.019245045998104615,
+   "simplify_stats": {
+    "config": {
+     "calls": 8,
+     "exact": 8,
+     "exact_coll": 0,
+     "t_free": 0.0009456390034756623,
+     "t_coll": 0.0,
+     "rejected": 0,
+     "t_filter": 0.0
+    },
+    "edge": {
+     "calls": 603,
+     "exact": 603,
+     "exact_coll": 6,
+     "t_free": 0.014965346999815665,
+     "t_coll": 0.00032632900183671154,
+     "rejected": 0,
+     "t_filter": 0.0
+    }
+   },
+   "length": 16.851198616210937
+  }
+ ]
+}
