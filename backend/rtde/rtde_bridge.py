@@ -6,6 +6,44 @@ import time
 import sys
 import threading
 
+
+PERIOD = 0.002  # initPeriod/waitPeriod pace the loop at the controller's 500 Hz, whatever the input's dt
+
+
+def resample(q, dt):
+    """Rows sampled every dt -> rows every PERIOD, linear in between."""
+    if len(q) < 2 or abs(dt - PERIOD) < 1e-9:
+        return q
+    out = []
+    for k in range(int(round((len(q) - 1) * dt / PERIOD)) + 1):
+        s = k * PERIOD / dt
+        i = min(int(s), len(q) - 2)
+        f = s - i
+        out.append([a + (b - a) * f for a, b in zip(q[i], q[i + 1])])
+    return out
+
+
+def servo_path(rtde_c, rtde_r, q, dt=PERIOD, lookahead_time=0.1, gain=300, settle=0.5):
+    """Stream a time-parametrized trajectory (one row of 6 joint angles per dt) with servoJ at the controller rate.
+    Logs actual_q every period, keeps holding the last target for `settle` s, stops early on a protective stop.
+    Returns (log of (t, actual_q, target_q), protective_stopped)."""
+    q = resample([list(map(float, x)) for x in q], dt)
+    dt = PERIOD
+    hold = int(settle / dt)
+    log, t_start = [], time.time()
+    for k in range(len(q) + hold):
+        target = q[min(k, len(q) - 1)]
+        t_period = rtde_c.initPeriod()
+        rtde_c.servoJ(target, 0.0, 0.0, dt, lookahead_time, gain)
+        log.append((time.time() - t_start, list(rtde_r.getActualQ()), target))
+        if rtde_r.isProtectiveStopped():
+            rtde_c.servoStop()
+            return log, True
+        rtde_c.waitPeriod(t_period)
+    rtde_c.servoStop()
+    return log, False
+
+
 class RTDEBridge:
     def __init__(self, robot_host="127.0.0.1", node_host="localhost", node_port=4000):
         self.running = False
@@ -14,6 +52,7 @@ class RTDEBridge:
         self.last_joint_angles = None
         self.angle_threshold = 0.005
         self.command_queue = []
+        self.recv_buffer = ""
         self.command_lock = threading.Lock()
         self.last_command_time = 0
         self.robot_host = robot_host
@@ -128,6 +167,34 @@ class RTDEBridge:
                 except:
                     pass
 
+    def execute_path_with_fresh_connection(self, q, dt):
+        """Execute a planned, time-parametrized trajectory with servoJ (same connection pattern as moveJ)."""
+        rtde_control = None
+        try:
+            if self.rtde_r is None or self.rtde_r.getRobotMode() not in [5, 7] or self.rtde_r.getSafetyMode() != 1:
+                return False
+            start = self.rtde_r.getActualQ()
+            if max(abs(a - b) for a, b in zip(start, q[0])) > 0.01:  # servoJ must not jump to a distant first target
+                print("Path rejected: robot is not at the path's first configuration")
+                return False
+            rtde_control = self.create_fresh_control_connection()
+            if rtde_control is None:
+                return False
+            log, stopped = servo_path(rtde_control, self.rtde_r, q, dt)
+            if stopped:
+                print("Path aborted: protective stop")
+            return not stopped
+        except Exception as e:
+            print(f"Path execution failed: {e}")
+            return False
+        finally:
+            if rtde_control:
+                try:
+                    rtde_control.stopScript()
+                    rtde_control.disconnect()
+                except:
+                    pass
+
     def process_command_queue(self):
         """Process queued commands"""
         with self.command_lock:
@@ -147,13 +214,20 @@ class RTDEBridge:
             joint_angles = command.get("joint_angles", [])
             speed = command.get("speed", 1.0)
             acceleration = command.get("acceleration", 0.8)
-            
+
             if len(joint_angles) == 6:
                 success = self.execute_joint_command_with_fresh_connection(joint_angles, speed, acceleration)
                 if success:
                     self.last_command_time = current_time
             else:
                 print(f"Invalid joint angles length: {len(joint_angles)}")
+        elif command_type == "path":
+            q, dt = command.get("q", []), float(command.get("dt", 0.002))
+            if q and all(len(x) == 6 for x in q) and 0.002 <= dt <= 0.1:
+                if self.execute_path_with_fresh_connection(q, dt):
+                    self.last_command_time = current_time
+            else:
+                print("Invalid path command: need rows of 6 joint angles and 0.002 <= dt <= 0.1")
         else:
             print(f"Unknown command type: {command_type}")
 
@@ -188,15 +262,18 @@ class RTDEBridge:
             
         try:
             self.sock.settimeout(0.1)
-            data = self.sock.recv(4096)
+            data = self.sock.recv(65536)
             if data:
-                try:
-                    command = json.loads(data.decode().strip())
-                    
-                    with self.command_lock:
-                        self.command_queue.append(command)
-                except json.JSONDecodeError:
-                    print("Invalid JSON received")
+                # Node sends one JSON command per line; a path command spans many recv() chunks
+                self.recv_buffer += data.decode()
+                *lines, self.recv_buffer = self.recv_buffer.split("\n")
+                for line in filter(str.strip, lines):
+                    try:
+                        command = json.loads(line)
+                        with self.command_lock:
+                            self.command_queue.append(command)
+                    except json.JSONDecodeError:
+                        print("Invalid JSON received")
         except socket.timeout:
             pass
         except Exception as e:

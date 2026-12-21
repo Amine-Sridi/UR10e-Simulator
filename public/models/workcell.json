@@ -1,0 +1,25 @@
+{
+  "_doc": "Single source of truth for the planning work cell. Poses are in the URDF 'base_link' frame (REP-103: x forward, z up, metres). The robot is bolted to the table top, so the table top is z = 0. The table is wider than the reach (1.3 m) so the table box and a z = 0 safety plane describe the same constraint.",
+  "urdf": "ur10e.urdf",
+  "frame": "base_link",
+  "security_margin_m": 1e-5,
+  "_security_margin_why": "on 10,000 near-contact configs coal's collide at margin 0 called 4 link-box overlaps (<= 1.9 um deep) free that FCL reports as collisions; every one is caught from a 1e-9 m margin up. 1e-5 m covers overlaps 5x deeper than the deepest seen (planning/results/stage1.json crossval_boundary).",
+  "joint_limits_deg": { "elbow_joint": [-140, 140] },
+  "_joint_limits_why": "upper_arm/forearm is excluded from collision checks (adjacent, they always overlap at the joint seam: 1.47 mm at 0 deg). Volumetric overlap grows as the elbow folds (2.93 mm at 140 deg, 11.25 mm at +-170 deg). The elbow range is the largest symmetric one whose overlap stays <= 2x the 0-deg seam overlap. Measured by planning/stage1.py.",
+  "min_distances": [{ "pair": ["forearm_link", "wrist_3_link"], "m": 0.028 }],
+  "_min_distances_why": "UR controller clamping protection (C403A0): protective stop when the tool flange is within 2.8 cm of the lower arm (forearm_link). UR measures on its own geometry: URSim stopped a planned motion at 22.0 mm forearm/wrist_3 mesh distance and let 23.3 mm pass, so 28 mm on these meshes keeps >= 4.7 mm above what URSim accepted. It must stay below the best clearance reachable at wrist_2 = 180 deg (30.7 mm, stage1.json flange_clearance_by_wrist2): a 35 mm rule closed wrist_2 in (157, 205) deg and split the configuration space. Validated by planning/stage6.py on URSim.",
+  "obstacles": [
+    { "name": "table", "center": [0.0, 0.0, -0.025], "size": [2.8, 2.8, 0.05] },
+    { "name": "box_a", "center": [0.60, 0.40, 0.30], "size": [0.25, 0.25, 0.60] },
+    { "name": "box_b", "center": [0.55, -0.35, 0.20], "size": [0.40, 0.15, 0.40] }
+  ],
+  "allowed_collisions": [
+    { "pair": ["base_link_inertia", "shoulder_link"], "reason": "adjacent (shoulder_pan_joint): housings share the joint" },
+    { "pair": ["shoulder_link", "upper_arm_link"], "reason": "adjacent (shoulder_lift_joint): housings share the joint" },
+    { "pair": ["upper_arm_link", "forearm_link"], "reason": "adjacent (elbow_joint): housings share the joint" },
+    { "pair": ["forearm_link", "wrist_1_link"], "reason": "adjacent (wrist_1_joint): housings share the joint" },
+    { "pair": ["wrist_1_link", "wrist_2_link"], "reason": "adjacent (wrist_2_joint): housings share the joint" },
+    { "pair": ["wrist_2_link", "wrist_3_link"], "reason": "adjacent (wrist_3_joint): housings share the joint" },
+    { "pair": ["base_link_inertia", "table"], "reason": "base is bolted to the table top: contact by construction, both static" }
+  ]
+}

@@ -81,6 +81,18 @@ export async function fetchConnectionStatus() {
   }
 }
 
+// Plan a collision-free, time-parametrized trajectory (t [s], q [rad] rows) between two configurations
+export async function planTrajectory(from: number[], to: number[], speed: number, acceleration: number): Promise<{ t: number[]; q: number[][]; duration: number }> {
+  const response = await fetch(`${BASE_URL}/plan`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ from, to, speed, acceleration }),
+  });
+  const body = await response.json();
+  if (!response.ok) throw new Error(`Planning failed: ${body.error ?? response.status}`);
+  return body;
+}
+
 // Send joint angles with improved error handling and throttling
 export async function sendJointAngles(jointAngles: number[], speed?: number, acceleration?: number) {
   return new Promise((resolve, reject) => {

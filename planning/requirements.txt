@@ -1,0 +1,12 @@
+coal==3.0.3
+numpy==2.2.6
+ompl==2.0.3
+pin==4.1.0
+python-fcl==0.7.0.11
+rtree==1.4.1
+scipy==1.15.3
+toppra==0.6.11
+trimesh==5.2.5
+ur_rtde==1.6.1
+py-spy==0.4.4
+torch==2.14.1

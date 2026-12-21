@@ -1,5 +1,10 @@
+import { planTrajectory } from '../api/rtdeApi';
+
 /**
- * Advanced animation function for joint movements with acceleration curves
+ * Moves the robot along a collision-free, time-parametrized trajectory planned by the backend
+ * (planning/serve.py: RRT-Connect + shortcutting + TOPP-RA within the UR10e limits, capped by speed [rad/s]
+ * and acceleration [rad/s²]). Plays it back in real time; pause holds the clock, stop ends the motion.
+ * Throws if no collision-free path exists: there is no straight-line fallback, since that could collide.
  */
 export const animateMovej = async (
   from: number[],
@@ -11,47 +16,23 @@ export const animateMovej = async (
   pausedRef: React.RefObject<boolean>,
   stopRequestedRef: React.RefObject<boolean>
 ): Promise<void> => {
-  const steps = 30;
-  const maxDelta = Math.max(...from.map((a, i) => Math.abs(to[i] - a)));
-  
-  if (maxDelta === 0) return; // No movement needed
-  
-  const speed = getSpeed();
-  const acceleration = getAcceleration();
-  
-  // Calculate movement profile with acceleration/deceleration
-  const timeToMaxSpeed = speed / acceleration;
-  const distanceAccel = 0.5 * acceleration * Math.pow(timeToMaxSpeed, 2);
-  
-  let totalTime;
-  if (distanceAccel * 2 > maxDelta) {
-    // Pure acceleration/deceleration (triangular profile)
-    totalTime = 2 * Math.sqrt(maxDelta / acceleration);
-  } else {
-    // Trapezoidal profile (accel, constant speed, decel)
-    const distanceConst = maxDelta - 2 * distanceAccel;
-    totalTime = 2 * timeToMaxSpeed + distanceConst / speed;
-  }
-  
-  const duration = totalTime * 1000; // Convert to milliseconds
-  const stepDuration = duration / steps;
-  
-  for (let i = 1; i <= steps; i++) {
-    if (shouldStop && shouldStop()) break;
-    if (stopRequestedRef.current) break;
-    
-    // Wait for pause to be released
-    while (pausedRef.current && !stopRequestedRef.current) {
-      await new Promise(resolve => setTimeout(resolve, 10));
-    }
-    
-    if (stopRequestedRef.current) break;
-    
-    // Interpolate angles
-    const progress = i / steps;
-    const newAngles = from.map((a, j) => a + (to[j] - a) * progress);
-    setAngles(newAngles);
-    
-    await new Promise((resolve) => setTimeout(resolve, stepDuration));
+  if (from.every((a, i) => a === to[i])) return; // No movement needed
+
+  const { t, q } = await planTrajectory(from, to, getSpeed(), getAcceleration());
+  const stopped = () => (shouldStop && shouldStop()) || stopRequestedRef.current;
+
+  let elapsed = 0; // trajectory time [s], only advances while not paused
+  let last = performance.now();
+  let k = 0;
+  while (!stopped()) {
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    const now = performance.now();
+    if (!pausedRef.current) elapsed += (now - last) / 1000;
+    last = now;
+
+    while (k < t.length - 2 && t[k + 1] <= elapsed) k++;
+    const s = Math.min(1, Math.max(0, (elapsed - t[k]) / (t[k + 1] - t[k])));
+    setAngles(q[k].map((a, j) => a + (q[k + 1][j] - a) * s));
+    if (elapsed >= t[t.length - 1]) break;
   }
 };

@@ -285,7 +285,7 @@ const RobotSimulator: React.FC<RobotSimulatorProps> = ({
         () => false,
         { current: false },
         { current: false }
-      );
+      ).catch((error) => alert(error.message));
     }
   };
 
@@ -335,6 +335,8 @@ const RobotSimulator: React.FC<RobotSimulatorProps> = ({
           }
         }
       }
+    } catch (error) {
+      alert((error as Error).message); // e.g. a step's target is in collision or unreachable
     } finally {
       // Always release movement control
       endMovement('scenario');

@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python
+__pycache__/
+planning/_lazyprm*.so
+planning/ext/build/
+planning/ext/build.log
+!planning/results/bench_logs/*.log
